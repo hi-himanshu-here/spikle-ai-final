@@ -1,5 +1,4 @@
 import "dotenv/config";
-
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { createServer } from "http";
@@ -30,7 +29,6 @@ export function log(message: string, source = "express") {
     second: "2-digit",
     hour12: true,
   });
-
   console.log(`${formattedTime} [${source}] ${message}`);
 }
 
@@ -47,7 +45,7 @@ app.use((req, res, next) => {
 
   res.on("finish", () => {
     const duration = Date.now() - start;
-    if (path.startsWith("/api") || path === "/health" || path === "/query") {
+    if (path === "/health" || path === "/query") {
       let logLine = `${req.method} ${path} ${res.statusCode} in ${duration}ms`;
       if (capturedJsonResponse) {
         logLine += ` :: ${JSON.stringify(capturedJsonResponse)}`;
@@ -68,13 +66,8 @@ app.use((req, res, next) => {
     res.status(status).json({ message });
   });
 
-  // REQUIRED BY SPIKE:
-  // - Port: 8080
-  // - Host: 0.0.0.0 (evaluation)
-  // LOCAL DEV (Windows):
-  // - Host: 127.0.0.1
-  const PORT = Number(process.env.PORT) || 8080;
-  const HOST = process.env.HOST || "127.0.0.1";
+  const PORT = Number(process.env.PORT) || 8000;
+  const HOST = process.env.HOST || "0.0.0.0";
 
   httpServer.listen(PORT, HOST, () => {
     log(`Server running at http://${HOST}:${PORT}`);

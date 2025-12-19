@@ -41,11 +41,11 @@ export class Orchestrator {
     try {
       log(`Processing query: "${request.query}"`, 'orchestrator');
 
-      // Step 1: Detect intent
+      // Detect intent
       const intent = await this.detectIntent(request.query, request.propertyId);
       log(`Detected intent: ${intent}`, 'orchestrator');
 
-      // Step 2: Route to appropriate agent(s)
+      // Route to appropriate agents
       let response: OrchestratorResponse;
 
       switch (intent) {
